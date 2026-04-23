@@ -1,0 +1,84 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 673B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [ 1/11] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8a90a473da5205a16979de99d2fc20975e922c68304f5c79d564e666dc3982fc
+#4 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8a90a473da5205a16979de99d2fc20975e922c68304f5c79d564e666dc3982fc 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 40.15kB 0.0s done
+#5 DONE 0.0s
+
+#6 [ 4/11] COPY [B2B.Api/B2B.Api.csproj, B2B.Api/]
+#6 CACHED
+
+#7 [ 5/11] COPY [B2B.Application/B2B.Application.csproj, B2B.Application/]
+#7 CACHED
+
+#8 [ 7/11] COPY [B2B.Domain/B2B.Domain.csproj, B2B.Domain/]
+#8 CACHED
+
+#9 [ 3/11] COPY [Directory.Packages.props, ./]
+#9 CACHED
+
+#10 [ 2/11] WORKDIR /src
+#10 CACHED
+
+#11 [ 6/11] COPY [B2B.Infrastructure/B2B.Infrastructure.csproj, B2B.Infrastructure/]
+#11 CACHED
+
+#12 [ 8/11] RUN dotnet restore "B2B.Api/B2B.Api.csproj"
+#12 CACHED
+
+#13 [ 9/11] COPY . .
+#13 DONE 0.6s
+
+#14 [10/11] WORKDIR /src/B2B.Api
+#14 DONE 0.1s
+
+#15 [11/11] RUN dotnet build "B2B.Api.csproj" -c Release -o /app/build
+#15 1.369   Determining projects to restore...
+#15 2.556   Restored /src/B2B.Domain/B2B.Domain.csproj (in 144 ms).
+#15 2.692   Restored /src/B2B.Application/B2B.Application.csproj (in 308 ms).
+#15 2.695   Restored /src/B2B.Infrastructure/B2B.Infrastructure.csproj (in 311 ms).
+#15 2.735   Restored /src/B2B.Api/B2B.Api.csproj (in 350 ms).
+#15 6.125   B2B.Domain -> /app/build/B2B.Domain.dll
+#15 6.594   B2B.Application -> /app/build/B2B.Application.dll
+#15 7.039 /src/B2B.Infrastructure/Persistence/Repositories/ProductRepository.cs(26,71): warning CS8767: Nullability of reference types in type of parameter 'sortBy' of 'Task<(IReadOnlyList<Product> Items, int TotalCount)> ProductRepository.BrowseAsync(string? searchTerm, string? category, string sortBy = "name", bool ascending = true, int page = 1, int pageSize = 20, CancellationToken ct = default(CancellationToken))' doesn't match implicitly implemented member 'Task<(IReadOnlyList<Product> Items, int TotalCount)> IProductRepository.BrowseAsync(string? search, string? category, string? sortBy, bool sortDescending, int page, int pageSize, CancellationToken cancellationToken = default(CancellationToken))' (possibly because of nullability attributes). [/src/B2B.Infrastructure/B2B.Infrastructure.csproj]
+#15 7.113   B2B.Infrastructure -> /app/build/B2B.Infrastructure.dll
+#15 8.576 /src/B2B.Api/Endpoints/ProductEndpoints.cs(82,59): warning CS8604: Possible null reference argument for parameter 'SortBy' in 'BrowseProductsQuery.BrowseProductsQuery(string? SearchTerm, string? Category, string SortBy, bool Ascending, int Page = 1, int PageSize = 20)'. [/src/B2B.Api/B2B.Api.csproj]
+#15 8.972   B2B.Api -> /app/build/B2B.Api.dll
+#15 8.985 
+#15 8.986 Build succeeded.
+#15 8.986 
+#15 8.986 /src/B2B.Infrastructure/Persistence/Repositories/ProductRepository.cs(26,71): warning CS8767: Nullability of reference types in type of parameter 'sortBy' of 'Task<(IReadOnlyList<Product> Items, int TotalCount)> ProductRepository.BrowseAsync(string? searchTerm, string? category, string sortBy = "name", bool ascending = true, int page = 1, int pageSize = 20, CancellationToken ct = default(CancellationToken))' doesn't match implicitly implemented member 'Task<(IReadOnlyList<Product> Items, int TotalCount)> IProductRepository.BrowseAsync(string? search, string? category, string? sortBy, bool sortDescending, int page, int pageSize, CancellationToken cancellationToken = default(CancellationToken))' (possibly because of nullability attributes). [/src/B2B.Infrastructure/B2B.Infrastructure.csproj]
+#15 8.986 /src/B2B.Api/Endpoints/ProductEndpoints.cs(82,59): warning CS8604: Possible null reference argument for parameter 'SortBy' in 'BrowseProductsQuery.BrowseProductsQuery(string? SearchTerm, string? Category, string SortBy, bool Ascending, int Page = 1, int PageSize = 20)'. [/src/B2B.Api/B2B.Api.csproj]
+#15 8.986     2 Warning(s)
+#15 8.986     0 Error(s)
+#15 8.986 
+#15 8.986 Time Elapsed 00:00:08.12
+#15 DONE 9.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 1.8s done
+#16 exporting manifest sha256:9d8261c0b40aa7db2f8d32be6ed636418e848464a73d0ecbe3d39471a07ff90b 0.0s done
+#16 exporting config sha256:096f3551be80cfe9a32c175bb6c4ce63d3e73d2083eb8c6767dc1c2da19b6cd4 0.0s done
+#16 exporting attestation manifest sha256:03767cefab0454647c5a3d93a99b36d4b827542ca4630008d014ab41d6b58060 0.0s done
+#16 exporting manifest list sha256:66cf3a922b7ffc2271b5450cd25a3e37882dd6035d2994f5a751f1625c29587e 0.0s done
+#16 naming to docker.io/library/b2b-api:latest done
+#16 unpacking to docker.io/library/b2b-api:latest
+#16 unpacking to docker.io/library/b2b-api:latest 3.2s done
+#16 DONE 5.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/tmc3txsoquk1oceznologbz0y

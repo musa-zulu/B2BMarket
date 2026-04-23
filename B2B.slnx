@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Packages.props" />
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="B2B.UnitTests/B2B.UnitTests.csproj" Id="f2fde843-b80d-4f7b-a53b-e89afc6d045d" />
+  </Folder>
+  <Project Path="B2B.Api/B2B.Api.csproj" />
+  <Project Path="B2B.Application/B2B.Application.csproj" />
+  <Project Path="B2B.Domain/B2B.Domain.csproj" />
+  <Project Path="B2B.Infrastructure/B2B.Infrastructure.csproj" />
+</Solution>
